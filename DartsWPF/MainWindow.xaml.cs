@@ -33,8 +33,25 @@ namespace DartsWPF
 
         public async void LoadPlayers()
         {
-            var data = await client.GetFromJsonAsync<List<Darts>>(url);
-            dGrid.ItemsSource = data;
+            try
+            {
+                var data = await client.GetFromJsonAsync<List<Darts>>(url);
+                dGrid.ItemsSource = data;
+            }
+            catch (OperationCanceledException ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void dGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (dGrid.SelectedItem is Darts)
+            {
+                Darts d = dGrid.SelectedItem as Darts;
+                kep.Source = new BitmapImage(new Uri(d.image_url));
+                nev.Content = d.name;
+            }
         }
     }
 }

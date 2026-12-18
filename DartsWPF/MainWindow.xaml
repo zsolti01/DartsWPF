@@ -5,12 +5,16 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DartsWPF"
         mc:Ignorable="d"
-        Title="MainWindow" Height="600" Width="1000">
+        Title="Darts" Height="600" Width="1000">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="7*"/>
         </Grid.ColumnDefinitions>
-        <DataGrid Grid.Column="1" x:Name="dGrid"/>
+        <DataGrid Grid.Column="1" x:Name="dGrid" SelectionChanged="dGrid_SelectionChanged"/>
+        <StackPanel>
+            <Image x:Name="kep" Width="180" />
+            <Label x:Name="nev" Content="Játékos neve" FontSize="20"></Label>
+        </StackPanel>
     </Grid>
 </Window>
