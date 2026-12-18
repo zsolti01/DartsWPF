@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -12,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Net.Http.Json;
 
 namespace DartsWPF
 {
@@ -20,9 +22,19 @@ namespace DartsWPF
     /// </summary>
     public partial class MainWindow : Window
     {
+        public String url = "https://darts.sulla.hu/darts";
+        public HttpClient client = new HttpClient();
+
         public MainWindow()
         {
             InitializeComponent();
+            LoadPlayers();
+        }
+
+        public async void LoadPlayers()
+        {
+            var data = await client.GetFromJsonAsync<List<Darts>>(url);
+            dGrid.ItemsSource = data;
         }
     }
 }
