@@ -15,6 +15,10 @@
         <StackPanel>
             <Image x:Name="kep" Width="180" />
             <Label x:Name="nev" Content="Játékos neve" FontSize="20"></Label>
+            <Button Content="Új játékos" Click="uj" Margin="10"></Button>
+            <Button Content="Törlés" Click="torles" Margin="10"></Button>
+            <Button Content="Módosítás" Click="modosit" Margin="10"></Button>
+            <Button Content="Frissítés" Click="frissit" Margin="10"></Button>
         </StackPanel>
     </Grid>
 </Window>
